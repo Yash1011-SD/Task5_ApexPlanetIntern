@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Apex Planet | Task 5 - Final Epic Project 🔥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Loading Animation -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <h2>APEX PLANET</h2>
+            <p>Loading Experience...</p>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-sun"></i>
+        <div class="toggle-ball"></div>
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>APEX<span class="logo-glow">PLANET</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link-item active">Home</a></li>
+                <li><a href="#stats" class="nav-link-item">Stats</a></li>
+                <li><a href="#products" class="nav-link-item">Products</a></li>
+                <li><a href="#dashboard" class="nav-link-item">Dashboard</a></li>
+                <li><a href="#contact" class="nav-link-item">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" id="searchIcon"></i>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount">0</span>
+                </div>
+                <i class="fas fa-bars mobile-menu" id="mobileMenu"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search products...">
+            <button id="closeSearch"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Hero Section with Particle Canvas -->
+    <section class="hero" id="home">
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge glow-pulse">
+                <i class="fas fa-bolt"></i> FINAL CAPSTONE PROJECT
+            </div>
+            <h1 class="glitch-text" data-text="KHATARNAAK">KHATARNAAK<br><span>VISUAL EFFECTS</span></h1>
+            <p>Welcome to the most insane web experience built with pure HTML, CSS & JavaScript.<br>Animations, 3D effects, particle system, and complete e-commerce functionality.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="exploreBtn">
+                    <i class="fas fa-rocket"></i> Explore Now
+                    <span class="btn-glow"></span>
+                </button>
+                <button class="btn-secondary" id="watchBtn">
+                    <i class="fas fa-play"></i> Watch Demo
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Stats Counter Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card" data-target="150">
+                    <i class="fas fa-code"></i>
+                    <h3 class="stat-number">0</h3>
+                    <p>Projects Completed</p>
+                </div>
+                <div class="stat-card" data-target="50">
+                    <i class="fas fa-tasks"></i>
+                    <h3 class="stat-number">0</h3>
+                    <p>Tasks Done</p>
+                </div>
+                <div class="stat-card" data-target="10000">
+                    <i class="fas fa-users"></i>
+                    <h3 class="stat-number">0</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-card" data-target="24">
+                    <i class="fas fa-coffee"></i>
+                    <h3 class="stat-number">0</h3>
+                    <p>Coffee Cups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section with Filter -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <i class="fas fa-crown"></i>
+                <h2>PREMIUM <span>PRODUCTS</span></h2>
+                <div class="header-glow"></div>
+            </div>
+            
+            <div class="product-controls">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="electronics">Electronics</button>
+                    <button class="filter-btn" data-filter="clothing">Clothing</button>
+                    <button class="filter-btn" data-filter="accessories">Accessories</button>
+                </div>
+                <div class="sort-controls">
+                    <select id="sortSelect">
+                        <option value="default">Sort by: Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Rating: Best First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section with Chart -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>LIVE <span>DASHBOARD</span></h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Sales Analytics</h3>
+                    <canvas id="salesChart" width="400" height="300"></canvas>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <ul class="activity-list" id="activityList">
+                        <li><i class="fas fa-shopping-cart"></i> New order #APX-001</li>
+                        <li><i class="fas fa-user"></i> User registered: john_doe</li>
+                        <li><i class="fas fa-star"></i> 5-star review received</li>
+                        <li><i class="fas fa-chart-line"></i> Sales up by 23%</li>
+                    </ul>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Performance Metrics</h3>
+                    <div class="metric">
+                        <span>HTML/CSS</span>
+                        <div class="progress-bar"><div class="progress" style="width: 95%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <span>JavaScript</span>
+                        <div class="progress-bar"><div class="progress" style="width: 88%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <span>React</span>
+                        <div class="progress-bar"><div class="progress" style="width: 75%"></div></div>
+                    </div>
+                    <div class="metric">
+                        <span>UI/UX Design</span>
+                        <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <i class="fas fa-envelope-open-text"></i>
+                <h2>GET IN <span>TOUCH</span></h2>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Visit Us</h4>
+                        <p>Apex Planet HQ<br>Digital City, India</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email Us</h4>
+                        <p>hello@apexplanet.com</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Call Us</h4>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="input-group">
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                        <span class="input-border"></span>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="contactEmail" placeholder="Your Email" required>
+                        <span class="input-border"></span>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="contactMsg" rows="4" placeholder="Your Message" required></textarea>
+                        <span class="input-border"></span>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                        <span class="btn-glow"></span>
+                    </button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <i class="fas fa-times" id="closeCart"></i>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+            <button class="checkout-btn" id="checkoutBtn">Checkout <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-crown"></i>
+                <span>APEX PLANET</span>
+            </div>
+            <p>© 2025 Apex Planet Software | Final Capstone Project | Task 5 - KHATARNAAK</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
